@@ -56,7 +56,12 @@ authDb.exec(`
 export const auth = betterAuth({
   database: authDb,
   secret: process.env.BETTER_AUTH_SECRET ?? "oddparty-local-development-secret-change-in-prod",
-  baseURL: process.env.BETTER_AUTH_URL ?? "http://localhost:3000",
+  baseURL:
+    process.env.BETTER_AUTH_URL ??
+    process.env.NEXT_PUBLIC_APP_URL ??
+    process.env.APP_URL ??
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined) ??
+    "http://localhost:3000",
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: false
