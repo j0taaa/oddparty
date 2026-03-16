@@ -28,6 +28,16 @@ bun run dev
 
 Open http://localhost:3000.
 
+## Authentication URL configuration
+
+When deploying, set one of these environment variables so Better Auth generates callback/session URLs using your real app domain (instead of localhost):
+
+- `BETTER_AUTH_URL` (preferred)
+- `NEXT_PUBLIC_APP_URL`
+- `APP_URL`
+
+On Vercel, `VERCEL_URL` is also used automatically as a fallback.
+
 ## Seed demo data
 
 Demo data auto-seeds when visiting `/events` and `/events/:id`, but you can run it manually:
